@@ -1,0 +1,47 @@
+{
+  "title": "Chatbot Answered Customer at 3AM",
+  "scenes": [
+    {
+      "type": "title",
+      "seconds": 5.0,
+      "kicker": "AI FOR BUSINESS",
+      "headline": "Chatbot Made Sales at 3 AM",
+      "highlight": "While Owner Slept",
+      "sub": "24/7 Auto Replies",
+      "say": "This chatbot answered a customer at three a.m. while the business owner slept."
+    },
+    {
+      "type": "point",
+      "seconds": 8.0,
+      "number": 1,
+      "headline": "Never Miss Customers",
+      "body": "AI chatbots integrate with WhatsApp to answer pricing and product questions instantly.",
+      "example": "A late-night buyer got product details and placed an order immediately.",
+      "example_at": 4,
+      "say": "With automated WhatsApp bots, customers get instant pricing info anytime, turning late inquiries into real sales effortlessly."
+    },
+    {
+      "type": "bullets",
+      "seconds": 6.0,
+      "step": 1.0,
+      "headline": "Why You Need It",
+      "items": [
+        "Instant replies 24/7",
+        "No missed customer leads",
+        "Zero extra staff costs"
+      ],
+      "say": "You get round-the-clock replies, zero missed leads, and reduced support costs without extra staff."
+    },
+    {
+      "type": "cta",
+      "seconds": 5.0,
+      "headline": "Automate Your Business Today",
+      "lines": [
+        "Follow for one topic explained every day",
+        "Need help with your task? Chat with us on WhatsApp"
+      ],
+      "button": "Link in bio",
+      "say": "Follow StudySmart for daily tech insights. Want custom AI for your business? Chat on WhatsApp!"
+    }
+  ]
+}

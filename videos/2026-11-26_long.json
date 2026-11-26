@@ -1,0 +1,67 @@
+{
+  "title": "Debit and credit, finally explained (the DEAD CLIC rule)",
+  "scenes": [
+    {
+      "type": "title",
+      "seconds": 6.0,
+      "kicker": "Complete Guide",
+      "headline": "Debit and credit",
+      "highlight": "Finally explained",
+      "sub": "The secret method used by top accounting students",
+      "say": "Debit and credit, finally explained. This single rule will clear all your accounting confusion."
+    },
+    {
+      "type": "point",
+      "seconds": 15.0,
+      "number": 1,
+      "headline": "The DEAD part",
+      "body": "Debits increase Expenses, Assets, and Drawings.",
+      "example": "When you pay rent, rent expense goes up by a debit.",
+      "example_at": 7,
+      "say": "Let us start with DEAD. This covers Expenses, Assets, and Drawings. Whenever these increase, you record a debit."
+    },
+    {
+      "type": "point",
+      "seconds": 15.0,
+      "number": 2,
+      "headline": "The CLIC part",
+      "body": "Credits increase Liabilities, Income, and Capital.",
+      "example": "When you make a sale, revenue goes up by a credit.",
+      "example_at": 7,
+      "say": "Next is CLIC. This covers Liabilities, Income, and Capital. Whenever these increase, you record a credit."
+    },
+    {
+      "type": "point",
+      "seconds": 15.0,
+      "number": 3,
+      "headline": "The opposite rule",
+      "body": "To decrease any account, just do the reverse.",
+      "example": "Paying off a liability means you debit the liability account.",
+      "example_at": 7,
+      "say": "Remember, if you want to decrease any of these accounts, you simply do the exact opposite."
+    },
+    {
+      "type": "bullets",
+      "seconds": 12.0,
+      "step": 3.0,
+      "headline": "Quick summary",
+      "items": [
+        "DEAD = Expenses, Assets, Drawings increase with Debit",
+        "CLIC = Liabilities, Income, Capital increase with Credit",
+        "Decreases are always the opposite"
+      ],
+      "say": "To recap, DEAD accounts increase with debits. CLIC accounts increase with credits. It is that simple."
+    },
+    {
+      "type": "cta",
+      "seconds": 8.0,
+      "headline": "Ace your university exams",
+      "lines": [
+        "Follow for one topic explained every day",
+        "Need help with your task? Chat with us on WhatsApp"
+      ],
+      "button": "Link in bio",
+      "say": "Save this video for your next study session. Need help with your task? Chat with us on WhatsApp via the link in bio."
+    }
+  ]
+}

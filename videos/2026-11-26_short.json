@@ -1,0 +1,45 @@
+{
+  "title": "DEAD CLIC rule for debits and credits",
+  "scenes": [
+    {
+      "type": "title",
+      "seconds": 5.0,
+      "kicker": "Accounting Hack",
+      "headline": "Stop guessing",
+      "highlight": "Debit and Credit",
+      "sub": "Use the DEAD CLIC rule",
+      "say": "Stop guessing debits and credits. Use the DEAD CLIC rule."
+    },
+    {
+      "type": "point",
+      "seconds": 10.0,
+      "number": 1,
+      "headline": "What is DEAD?",
+      "body": "Expenses, Assets, and Drawings increase with a Debit.",
+      "example": "Buy cash equipment? Debit equipment.",
+      "example_at": 4,
+      "say": "DEAD stands for Expenses, Assets, and Drawings. They all increase with a debit."
+    },
+    {
+      "type": "point",
+      "seconds": 7.0,
+      "number": 2,
+      "headline": "What is CLIC?",
+      "body": "Liabilities, Income, and Capital increase with a Credit.",
+      "example": "Take a bank loan? Credit loan.",
+      "example_at": 3,
+      "say": "CLIC stands for Liabilities, Income, and Capital. They increase with a credit."
+    },
+    {
+      "type": "cta",
+      "seconds": 4.0,
+      "headline": "Master accounting fast",
+      "lines": [
+        "Follow for one topic explained every day",
+        "Need help with your task? Chat with us on WhatsApp"
+      ],
+      "button": "Link in bio",
+      "say": "Follow StudySmart for daily accounting tips and ace your exams."
+    }
+  ]
+}

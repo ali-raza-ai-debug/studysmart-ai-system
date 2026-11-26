@@ -1,0 +1,88 @@
+{
+  "title": "How a Small Business Gets a 24/7 AI Assistant",
+  "scenes": [
+    {
+      "type": "title",
+      "seconds": 6.0,
+      "kicker": "STEP-BY-STEP GUIDE",
+      "headline": "Build a 24/7 AI Business Assistant",
+      "highlight": "Automate Support Workflows",
+      "sub": "For Modern Businesses",
+      "say": "Here is how any small business can get a custom AI assistant that replies to customer messages twenty-four seven."
+    },
+    {
+      "type": "point",
+      "seconds": 16.0,
+      "number": 1,
+      "headline": "Connect Channels",
+      "body": "Link your WhatsApp Business or Instagram API to a central automation system.",
+      "example": "Connecting WhatsApp allows AI to read and reply to incoming client messages.",
+      "example_at": 6,
+      "say": "First, connect your WhatsApp Business account or Instagram inbox to a central system. This allows your automated bot to instantly read incoming client inquiries and respond in real time without human delay."
+    },
+    {
+      "type": "point",
+      "seconds": 16.0,
+      "number": 2,
+      "headline": "Train Knowledge Base",
+      "body": "Upload product catalogs, FAQs, and pricing details into a Retrieval Augmented Generation system.",
+      "example": "The AI reads your PDF menu or price list to answer specific questions accurately.",
+      "example_at": 6,
+      "say": "Second, upload your price lists, catalogs, and FAQs into a RAG knowledge base. The AI reads your actual document data so it gives precise, trustworthy answers without hallucinating incorrect pricing or details."
+    },
+    {
+      "type": "point",
+      "seconds": 16.0,
+      "number": 3,
+      "headline": "Build n8n Logic",
+      "body": "Use n8n workflow tools to route complex queries, save order details, or notify staff.",
+      "example": "An n8n workflow saves lead contact details directly into a Google Sheet.",
+      "example_at": 6,
+      "say": "Third, use automation tools like n8n to manage workflow logic. It routes routine questions to the AI, logs client contacts into Google Sheets, and alerts human staff only when high-value intervention is required."
+    },
+    {
+      "type": "point",
+      "seconds": 16.0,
+      "number": 4,
+      "headline": "Deploy and Monitor",
+      "body": "Test chatbot accuracy and let it handle repetitive customer inquiries day and night.",
+      "example": "The bot handles eighty percent of routine customer questions automatically.",
+      "example_at": 6,
+      "say": "Fourth, launch your AI assistant to handle customer conversations round the clock. Check initial conversation logs to refine answers, allowing your bot to resolve up to eighty percent of routine customer inquiries automatically."
+    },
+    {
+      "type": "point",
+      "seconds": 16.0,
+      "number": 5,
+      "headline": "Refine and Scale",
+      "body": "Continuously update knowledge files and add new automated tasks as your business grows.",
+      "example": "Updating price files takes minutes and keeps customer responses up to date.",
+      "example_at": 6,
+      "say": "Fifth, keep your system updated by refreshing catalog files whenever prices or services change. Updating business data takes just minutes and ensures your automated assistant remains fully accurate as your business expands."
+    },
+    {
+      "type": "bullets",
+      "seconds": 10.0,
+      "step": 1.3,
+      "headline": "Key Steps Summary",
+      "items": [
+        "Connect WhatsApp API",
+        "Upload business FAQs",
+        "Build n8n logic flow",
+        "Deploy 24/7 AI bot"
+      ],
+      "say": "To recap: connect your messaging channel, upload your FAQs, set up your n8n workflow, and launch your automated assistant."
+    },
+    {
+      "type": "cta",
+      "seconds": 6.0,
+      "headline": "Transform Your Customer Support",
+      "lines": [
+        "Follow for one topic explained every day",
+        "Need help with your task? Chat with us on WhatsApp"
+      ],
+      "button": "Link in bio",
+      "say": "Follow StudySmart for daily tech tutorials. Want a custom AI system built for your business? Chat with us on WhatsApp today!"
+    }
+  ]
+}

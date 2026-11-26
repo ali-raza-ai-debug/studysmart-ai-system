@@ -1,0 +1,25 @@
+# Tue 24 Nov - short hook (about 22 seconds)
+VIDEO = {
+    "title": "ChatGPT doesn't know anything",
+    "scenes": [
+        {"type": "title", "seconds": 3.5,
+         "kicker": "AI explained in 20 seconds",
+         "headline": "ChatGPT doesn't \"know\" anything.",
+         "say": "ChatGPT doesn't actually know anything."},
+        {"type": "predict", "seconds": 7.5,
+         "headline": "It predicts the next word.",
+         "prompt": "The capital of Pakistan is ___",
+         "options": [("Islamabad", 92), ("Karachi", 5), ("Lahore", 3)],
+         "note": "Example numbers, to show the idea.",
+         "say": "It predicts the next word, one word at a time, by picking the most likely one."},
+        {"type": "title", "seconds": 5,
+         "headline": "That's why it can sound sure",
+         "highlight": "and still be wrong.",
+         "say": "That's why it can sound completely sure, and still be wrong."},
+        {"type": "cta", "seconds": 5.5,
+         "headline": "Always check the facts.",
+         "lines": ["Follow for a new AI tip every day", "Need help? Chat with us on WhatsApp"],
+         "button": "Link in bio",
+         "say": "Always check the facts. Follow StudySmart for a new AI tip every day."},
+    ],
+}
