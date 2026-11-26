@@ -1,0 +1,118 @@
+{
+  "name": "StudySmart: Daily videos",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 22
+            }
+          ]
+        }
+      },
+      "id": "873ed29d-523d-4e71-85cb-2c6bbbf87231",
+      "name": "Every night at 10 pm",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=cd /d \"C:\\Users\\DELL\\Desktop\\genius\\studysmart-studio\" && python daily.py --date {{ $now.plus({days:1}).toFormat('yyyy-MM-dd') }}"
+      },
+      "id": "a7fa4ee7-4b8c-4b55-b1ac-f8711db3b2f3",
+      "name": "Make today's videos",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fileSelector": "=C:/Users/DELL/Desktop/genius/studysmart-studio/output/{{ $now.plus({days:1}).toFormat('yyyy-MM-dd') }}_*",
+        "options": {}
+      },
+      "id": "cce215ea-224c-42d4-822c-f9cfb4fc688d",
+      "name": "Read today's files",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_GMAIL@gmail.com",
+        "subject": "=StudySmart for {{ $now.plus({days:1}).toFormat('dd MMM') }}: {{ $json.fileName }}",
+        "emailType": "text",
+        "message": "=Tomorrow's StudySmart file is attached: {{ $json.fileName }}\n\nShort video: post at 1:00 pm. Long video: post at 8:30 pm. Captions are in the captions file. Read the review file before posting.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "e4ae23c4-c73d-4e0d-acf5-a33a47b9017c",
+      "name": "Email to Ali",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "webhookId": "1c52f021-d834-4fa4-9660-5783658593d7"
+    }
+  ],
+  "connections": {
+    "Make today's videos": {
+      "main": [
+        [
+          {
+            "node": "Read today's files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read today's files": {
+      "main": [
+        [
+          {
+            "node": "Email to Ali",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every night at 10 pm": {
+      "main": [
+        [
+          {
+            "node": "Make today's videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

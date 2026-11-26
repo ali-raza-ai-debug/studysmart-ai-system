@@ -1,0 +1,121 @@
+{
+  "name": "StudySmart: Weekly plan (Sunday)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                0
+              ],
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
+      "id": "b3187b2b-e8fc-4be4-9d01-ceac8ca5a22f",
+      "name": "Every Sunday at 8 pm",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "cd /d \"C:\\Users\\DELL\\Desktop\\genius\\studysmart-studio\" && python weekly_plan.py --apply"
+      },
+      "id": "f0a43189-ae0f-4fe3-a92d-dcc81e897269",
+      "name": "Analyst + Trend scout + Planner",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fileSelector": "=C:/Users/DELL/Desktop/genius/studysmart-studio/output/weekly_plan_{{ $now.toFormat('yyyy-MM-dd') }}.md",
+        "options": {}
+      },
+      "id": "ec617af9-3247-4ad5-a1d6-9f9753d10bdf",
+      "name": "Read the plan",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_GMAIL@gmail.com",
+        "subject": "=StudySmart plan for next week ({{ $now.plus({days:1}).toFormat('dd MMM') }})",
+        "emailType": "text",
+        "message": "=Your AI team planned next week. The plan is attached and already added to content_plan.json.\n\nIf you want to change a topic, edit content_plan.json before Monday 9 am.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "21fc58fb-ff00-4987-9038-1a03a9f3ab3f",
+      "name": "Email plan to Ali",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "webhookId": "d16a524f-ce8c-459e-8ef5-00912605b663"
+    }
+  ],
+  "connections": {
+    "Every Sunday at 8 pm": {
+      "main": [
+        [
+          {
+            "node": "Analyst + Trend scout + Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyst + Trend scout + Planner": {
+      "main": [
+        [
+          {
+            "node": "Read the plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the plan": {
+      "main": [
+        [
+          {
+            "node": "Email plan to Ali",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

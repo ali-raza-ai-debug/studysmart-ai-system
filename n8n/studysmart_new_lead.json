@@ -1,0 +1,372 @@
+{
+  "name": "StudySmart: New lead → Sheet → Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "StudySmart: add a new lead",
+        "formDescription": "Fill this in when a new person messages StudySmart.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "WhatsApp number"
+            },
+            {
+              "fieldLabel": "Student or Business",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Student"
+                  },
+                  {
+                    "option": "Business"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Subject or service",
+              "placeholder": "e.g. Law, Computer Science, AI chatbot"
+            },
+            {
+              "fieldLabel": "Channel",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "WhatsApp"
+                  },
+                  {
+                    "option": "Instagram DM"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Which video or ad?",
+              "placeholder": "e.g. Day 1 AI video"
+            },
+            {
+              "fieldLabel": "City"
+            },
+            {
+              "fieldLabel": "What do they need?",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2b7309a3-5d28-4e8d-b0d2-4940600bb5c9",
+      "name": "Form: add lead by hand",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "067f4d92-e89d-4b84-932a-324c5406bc47"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "ca4a8b7d-86e3-4f9a-97c3-29723ade13b4",
+      "name": "Webhook: lead from bot",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "webhookId": "09af88f2-5bef-403d-b45e-0d90c5376475"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45333e72-077c-4acf-b647-cb1985aaa400",
+              "name": "Date",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "89436963-f031-4a4f-880e-a92bbbe3dae0",
+              "name": "Channel",
+              "value": "={{ $json['Channel'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bc370004-388f-4335-a652-e1dab2bbee08",
+              "name": "Source",
+              "value": "={{ $json['Which video or ad?'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ddb7d3b4-233c-4c88-a22b-619b9958b0e8",
+              "name": "Type",
+              "value": "={{ $json['Student or Business'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "5e52623d-0c1b-4bb1-884a-9bc8645ea807",
+              "name": "Subject or Service",
+              "value": "={{ $json['Subject or service'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "7da45dcf-ca56-4c2e-b130-64f2d1ea7be7",
+              "name": "Name",
+              "value": "={{ $json['Name'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "7dc5bb83-d3a4-4e91-a489-a4c799d4df79",
+              "name": "WhatsApp",
+              "value": "={{ $json['WhatsApp number'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fd74b280-f8c4-4b87-98c8-5eb95575bfb0",
+              "name": "City",
+              "value": "={{ $json['City'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "edd84859-9036-4dbf-b57a-5fd3b0808ede",
+              "name": "Message",
+              "value": "={{ $json['What do they need?'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f8819443-de88-44b2-b61f-3090d7383904",
+              "name": "Status",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "089b8924-6c88-41a9-ab2c-0981b8c0da9e",
+              "name": "Paid (Rs.)",
+              "value": "0",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9753409d-8ed4-48ac-bb0c-1ebfced1b2b5",
+      "name": "Tidy form lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fdaf25b-477c-445a-8d40-2eee36b1aeb6",
+              "name": "Date",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3a333a0-02f2-40f9-a019-e55e630b1015",
+              "name": "Channel",
+              "value": "={{ $json.body.channel || 'WhatsApp' }}",
+              "type": "string"
+            },
+            {
+              "id": "5498b633-019e-49da-8209-3ac5390f3670",
+              "name": "Source",
+              "value": "={{ $json.body.source || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "46f13262-6788-4ee6-a2a9-e1266632f2a2",
+              "name": "Type",
+              "value": "={{ $json.body.type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c5322039-b456-4f29-a322-c300c5f84101",
+              "name": "Subject or Service",
+              "value": "={{ $json.body.subject || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "827bb974-d8f5-4bc2-bd64-4b8d7a257240",
+              "name": "Name",
+              "value": "={{ $json.body.name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "7d85e407-205c-480e-b873-2b2ff17be977",
+              "name": "WhatsApp",
+              "value": "={{ $json.body.whatsapp || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "3cb6e996-a117-46ff-8860-e664ddf0cb74",
+              "name": "City",
+              "value": "={{ $json.body.city || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "17e71419-07ee-4038-8671-ce31ec4cc622",
+              "name": "Message",
+              "value": "={{ $json.body.message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f419aed7-d2d8-4552-978c-89ff06a8ec96",
+              "name": "Status",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "55baffa5-16ba-47ce-b26a-3df4db21b25f",
+              "name": "Paid (Rs.)",
+              "value": "0",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b4861547-6cfc-4a31-939a-34bf63f3d05f",
+      "name": "Tidy bot lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "b76e2479-4c90-4249-852d-a56b740a49b0",
+      "name": "Save to Leads sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        540,
+        130
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "YOUR_GMAIL@gmail.com",
+        "toEmail": "YOUR_GMAIL@gmail.com",
+        "subject": "=New {{ $json.Type }} lead: {{ $json['Subject or Service'] }} ({{ $json.Name }})",
+        "emailFormat": "text",
+        "text": "=New lead for StudySmart\n\nName: {{ $json.Name }}\nWhatsApp: {{ $json.WhatsApp }}\nType: {{ $json.Type }}\nSubject or service: {{ $json['Subject or Service'] }}\nCity: {{ $json.City }}\nCame from: {{ $json.Channel }} / {{ $json.Source }}\nMessage: {{ $json.Message }}\n\nReply on WhatsApp now.",
+        "options": {}
+      },
+      "id": "299096ae-705e-4be7-b65b-94e2b927a93b",
+      "name": "Email alert to Ali",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        130
+      ]
+    }
+  ],
+  "connections": {
+    "Form: add lead by hand": {
+      "main": [
+        [
+          {
+            "node": "Tidy form lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: lead from bot": {
+      "main": [
+        [
+          {
+            "node": "Tidy bot lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tidy form lead": {
+      "main": [
+        [
+          {
+            "node": "Save to Leads sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tidy bot lead": {
+      "main": [
+        [
+          {
+            "node": "Save to Leads sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Leads sheet": {
+      "main": [
+        [
+          {
+            "node": "Email alert to Ali",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
