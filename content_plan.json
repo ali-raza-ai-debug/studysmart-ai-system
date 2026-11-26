@@ -1,0 +1,144 @@
+{
+  "_note": "Daily topics. daily.py uses today's date; if a date is missing it uses the weekday theme.",
+  "weekday_themes": {
+    "Monday": "Business Management",
+    "Tuesday": "Computer Science and AI explained",
+    "Wednesday": "Law",
+    "Thursday": "Accounting and Finance",
+    "Friday": "AI for business (chatbots, RAG, automation)",
+    "Saturday": "Statistics, Excel and SPSS",
+    "Sunday": "Study skills for all students"
+  },
+  "days": {
+    "2026-11-26": {
+      "theme": "Accounting and Finance",
+      "long": "Debit and credit, finally explained (the DEAD CLIC rule)",
+      "short": "One rule ends debit and credit confusion: DEAD CLIC"
+    },
+    "2026-11-27": {
+      "theme": "AI for business",
+      "long": "How a small business gets an AI assistant that replies 24/7",
+      "short": "This chatbot answered a customer at 3am while the owner was asleep"
+    },
+    "2026-11-28": {
+      "theme": "Statistics",
+      "long": "Which statistical test should I use? t-test, ANOVA, chi-square, correlation, regression",
+      "short": "Comparing 2 groups? t-test. 3 or more? ANOVA. The 15-second cheat sheet"
+    },
+    "2026-11-29": {
+      "theme": "Study skills",
+      "long": "A 7-day exam plan that actually works",
+      "short": "Re-reading your notes is one of the weakest ways to study. Test yourself instead"
+    },
+    "2026-11-30": {
+      "theme": "Business Management",
+      "long": "SWOT analysis with a real example (a coffee shop in Lahore)",
+      "short": "Weaknesses vs Threats: inside the business or outside?"
+    },
+    "2026-12-01": {
+      "theme": "CS and AI",
+      "long": "What is RAG? How AI answers from your own documents",
+      "short": "ChatGPT doesn't know your company's prices. RAG fixes that in 3 steps"
+    },
+    "2026-12-02": {
+      "theme": "Law",
+      "long": "Negligence: duty, breach, causation, damage",
+      "short": "4 words that structure every negligence answer"
+    },
+    "2026-12-03": {
+      "theme": "Accounting",
+      "long": "Read a balance sheet in 3 minutes",
+      "short": "If assets don't equal liabilities plus equity, something is wrong"
+    },
+    "2026-12-04": {
+      "theme": "AI for business",
+      "long": "Chat with your PDFs: find any clause in seconds",
+      "short": "Find any clause in a 200-page contract in 5 seconds"
+    },
+    "2026-12-05": {
+      "theme": "Statistics",
+      "long": "Mean, median or mode: which one to report?",
+      "short": "Why the average salary can mislead: use the median"
+    },
+    "2026-12-06": {
+      "theme": "Study skills",
+      "long": "Find free, reliable research papers",
+      "short": "Stop citing random websites: 3 places to find real papers for free"
+    },
+    "2026-12-07": {
+      "theme": "Business Management",
+      "long": "Porter's Five Forces with an example",
+      "short": "Why some industries stay hard to profit in: Five Forces in 20 seconds"
+    },
+    "2026-12-08": {
+      "theme": "CS and AI",
+      "long": "Python for beginners: your first 10 lines",
+      "short": "You can automate a boring task with 5 lines of Python"
+    },
+    "2026-12-09": {
+      "theme": "Law",
+      "long": "How to cite cases and statutes (OSCOLA basics)",
+      "short": "One citation mistake examiners always notice"
+    },
+    "2026-12-10": {
+      "theme": "Accounting",
+      "long": "3 ratios every student must know",
+      "short": "One ratio tells you if a company can pay its bills"
+    },
+    "2026-12-11": {
+      "theme": "AI for business",
+      "long": "What is n8n? Automating a business with boxes",
+      "short": "Your team does the same task 50 times a day. Let a workflow do it"
+    },
+    "2026-12-12": {
+      "theme": "Statistics",
+      "long": "The p-value without the jargon",
+      "short": "p < 0.05 doesn't mean proven. Here's what it means"
+    },
+    "2026-12-13": {
+      "theme": "Study skills",
+      "long": "How to write a strong literature review",
+      "short": "A literature review isn't a summary. It's a conversation between sources"
+    },
+    "2026-12-14": {
+      "theme": "Business Management",
+      "long": "The 4Ps of marketing with a local cafe example",
+      "short": "Price isn't just a number: it tells customers who you are"
+    },
+    "2026-12-15": {
+      "theme": "CS and AI",
+      "long": "Data structures in 3 minutes: array, list, stack, queue",
+      "short": "Stack vs queue: a pile of plates vs a bank line"
+    },
+    "2026-12-16": {
+      "theme": "Law",
+      "long": "Law exam technique: plan in 5 minutes, then write",
+      "short": "The first 5 minutes of planning save the whole answer"
+    },
+    "2026-12-17": {
+      "theme": "Accounting",
+      "long": "Depreciation: straight-line vs reducing balance",
+      "short": "Your laptop loses value every year. That's depreciation"
+    },
+    "2026-12-18": {
+      "theme": "AI for business",
+      "long": "AI agent vs chatbot: what's the difference?",
+      "short": "A chatbot answers. An agent acts"
+    },
+    "2026-12-19": {
+      "theme": "Excel",
+      "long": "Pivot tables in 3 minutes",
+      "short": "Summarise 10,000 rows in 3 clicks"
+    },
+    "2026-12-20": {
+      "theme": "Study skills",
+      "long": "The night-before-exam checklist",
+      "short": "Don't learn new topics the night before. Do this instead"
+    },
+    "2026-12-21": {
+      "theme": "Business Management",
+      "long": "How to structure a business report that scores high",
+      "short": "Most reports lose marks on page one: the executive summary"
+    }
+  }
+}
